@@ -1,0 +1,32 @@
+import { model, Schema, Types } from 'mongoose';
+
+export interface IReview {
+  _id: Types.ObjectId;
+  orderId: Types.ObjectId;
+  reviewerId: Types.ObjectId;
+  sellerId: Types.ObjectId;
+  listingId: Types.ObjectId;
+  rating: number;
+  comment: string;
+  /** Hidden by an admin. The document stays, so the order cannot be reviewed twice. */
+  isRemoved: boolean;
+  createdAt: Date;
+}
+
+const reviewSchema = new Schema<IReview>(
+  {
+    orderId: { type: Schema.Types.ObjectId, ref: 'Order', required: true, unique: true },
+    reviewerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    sellerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    listingId: { type: Schema.Types.ObjectId, ref: 'Listing', required: true },
+    rating: { type: Number, required: true, min: 1, max: 5 },
+    comment: { type: String, required: true, trim: true },
+    isRemoved: { type: Boolean, default: false },
+  },
+  { collection: 'reviews', timestamps: { createdAt: true, updatedAt: false }, versionKey: false }
+);
+
+reviewSchema.index({ sellerId: 1, createdAt: -1 });
+reviewSchema.index({ reviewerId: 1, createdAt: -1 });
+
+export const Review = model<IReview>('Review', reviewSchema);
