@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { ERROR_CODES } from '../constants/errorCodes';
 import { AppError } from '../utils/AppError';
 
