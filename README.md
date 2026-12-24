@@ -8,6 +8,16 @@ Built for Programming Hero Assignment 10, category 0004 (Bechedaw.com), renamed 
 - Live website: _added after deployment_
 - Live API: _added after deployment_
 
+## Test accounts
+
+`npm run seed` creates one account per role. The password is the `SEED_PASSWORD` you choose.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@deshiswap.com | _added after deployment_ |
+| Seller | seller@deshiswap.com | _added after deployment_ |
+| Buyer | buyer@deshiswap.com | _added after deployment_ |
+
 ## Features
 
 - Verifies Better Auth JWTs with the public keys (JWKS) of the client, then reads the role from the database
