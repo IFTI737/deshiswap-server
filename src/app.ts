@@ -7,6 +7,7 @@ import globalErrorHandler from './middlewares/globalErrorHandler';
 import { notFoundHandler } from './middlewares/notFoundHandler';
 import { apiLimiter } from './middlewares/rateLimit';
 import { requestIdMiddleware } from './middlewares/requestId';
+import { PaymentController } from './modules/payment/payment.controller';
 import router from './routes';
 import { sendResponse } from './utils/sendResponse';
 
@@ -36,6 +37,9 @@ app.use(async (_req, _res, next) => {
   await connectDB();
   next();
 });
+
+// Before express.json(): Stripe signs the raw body, so it must arrive untouched.
+app.post('/api/v1/payments/stripe/webhook', express.raw({ type: 'application/json' }), PaymentController.stripeWebhook);
 
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/v1', apiLimiter, router);
