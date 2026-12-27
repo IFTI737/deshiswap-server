@@ -36,6 +36,12 @@ const envSchema = z.object({
   STRIPE_SECRET_KEY: optionalText,
   STRIPE_WEBHOOK_SECRET: optionalText,
   IMGBB_API_KEY: optionalText,
+  GEMINI_API_KEY: optionalText,
+  GEMINI_AI_MODEL: optionalText.transform((value) => value ?? 'gemini-3.5-flash-lite'),
+  GEMINI_BACKUP_MODEL: optionalText.transform((value) => value ?? 'gemini-3.1-flash-lite'),
+  GEMINI_EMBEDDING_MODEL: optionalText.transform((value) => value ?? 'gemini-embedding-2'),
+  GROQ_API_KEY: optionalText,
+  GROQ_AI_MODEL: optionalText.transform((value) => value ?? 'openai/gpt-oss-120b'),
   SEED_PASSWORD: optionalText,
 });
 
