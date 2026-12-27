@@ -18,4 +18,6 @@ const limiter = (limit: number, windowMinutes: number) =>
  */
 export const apiLimiter = limiter(600, 1);
 export const uploadLimiter = limiter(40, 10);
+/** Each chat message uses the free AI quota, so one visitor cannot spend all of it. */
+export const chatLimiter = limiter(20, 5);
 export const checkoutLimiter = limiter(20, 10);

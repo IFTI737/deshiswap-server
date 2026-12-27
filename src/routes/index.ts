@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { AdminCategoryRoutes, CategoryRoutes } from '../modules/category/category.route';
+import { ChatRoutes } from '../modules/chat/chat.route';
 import { HealthRoutes } from '../modules/health/health.route';
 import { AdminListingRoutes, ListingRoutes, SellerListingRoutes } from '../modules/listing/listing.route';
 import { NotificationRoutes } from '../modules/notification/notification.route';
@@ -25,6 +26,7 @@ const moduleRoutes: { path: string; route: Router }[] = [
   { path: '/reviews', route: ReviewRoutes },
   { path: '/notifications', route: NotificationRoutes },
   { path: '/uploads', route: UploadRoutes },
+  { path: '/chat', route: ChatRoutes },
   { path: '/stats', route: StatsRoutes },
   { path: '/admin/users', route: AdminUserRoutes },
   { path: '/admin/categories', route: AdminCategoryRoutes },
