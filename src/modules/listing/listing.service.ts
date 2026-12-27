@@ -2,6 +2,7 @@ import { QueryFilter, Types } from 'mongoose';
 import { ERROR_CODES } from '../../constants/errorCodes';
 import { AppError } from '../../utils/AppError';
 import { buildPagination, searchRegex, skipFor } from '../../utils/pagination';
+import { ListingIndex } from '../chat/listing.index';
 import { Category } from '../category/category.model';
 import { notify } from '../notification/notification.service';
 import { ReviewService } from '../review/review.service';
@@ -237,6 +238,9 @@ const reviewListing = async (id: string, { status, reason }: ReviewListingInput)
     link: '/dashboard/seller/listings',
   });
 
+  if (status === 'approved') {
+    await ListingIndex.refresh([before]);
+  }
   if (status === 'approved' && before.lastApprovedPrice && before.price < before.lastApprovedPrice) {
     await notifyPriceDrop(before, before.lastApprovedPrice);
   }

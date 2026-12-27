@@ -30,6 +30,10 @@ export interface IListing {
   isHidden: boolean;
   /** Deleted listings stay in the database so old orders keep working. */
   isDeleted: boolean;
+  /** Meaning of the title and description as numbers, used by the AI assistant. Never sent to visitors. */
+  embedding?: number[];
+  /** Shows which text and model the embedding was made from. */
+  embeddingHash?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -53,6 +57,8 @@ const listingSchema = new Schema<IListing>(
     reservedUntil: { type: Date, default: null },
     isHidden: { type: Boolean, default: false },
     isDeleted: { type: Boolean, default: false },
+    embedding: { type: [Number], default: undefined, select: false },
+    embeddingHash: { type: String, select: false },
   },
   { collection: 'listings', timestamps: true, versionKey: false }
 );
