@@ -27,12 +27,24 @@ Built for Programming Hero Assignment 10, category 0004 (Bechedaw.com), renamed 
 - A product is reserved while a buyer pays, so it cannot be sold twice
 - Refund requests, one review per delivered order, notifications and price drop alerts
 - Dashboard numbers from MongoDB aggregation pipelines
+- **DeshiSwap Assistant**, a RAG chatbot that recommends real listings only (see below)
 - NID documents are kept private and are never sent to a public image host
 
 ## Tech and npm packages
 
 Node.js, Express 5, TypeScript, MongoDB with `mongoose`, `zod`, `jose`, `stripe`, `multer`, `helmet`, `cors`,
-`express-rate-limit`, `dotenv`
+`express-rate-limit`, `dotenv`, `@google/genai`
+
+## How the AI assistant works
+
+The assistant uses RAG (retrieval-augmented generation): it searches the database first and answers from what it found.
+
+1. **Understand.** The AI turns "used iPhone under 30k in Dhaka" into a search with a category, conditions, a price limit and a place. Questions about the rules are answered from a fixed FAQ.
+2. **Retrieve.** Two searches run at the same time. MongoDB Vector Search compares the meaning (Gemini embeddings, 768 numbers per listing), and MongoDB Search compares the words and forgives spelling mistakes. Reciprocal rank fusion joins both lists. Price, place, condition and availability are exact MongoDB filters.
+3. **Generate.** The AI sees only the public text of the listings that were found, and returns their numbers. The product cards come straight from the database.
+4. **Check.** An answer with a price that is not in our data is thrown away and replaced.
+
+Models are tried in order: Gemini Flash-Lite, a backup Gemini model, then GPT-OSS on Groq. If a search index is missing, a plain word search is used. Listings are indexed when an admin approves them.
 
 ## Run it locally
 
@@ -40,6 +52,7 @@ Node.js, Express 5, TypeScript, MongoDB with `mongoose`, `zod`, `jose`, `stripe`
 npm install
 cp .env.example .env    # then fill in the values
 npm run seed            # optional: categories, demo accounts and demo listings
+npm run ai-setup        # once: embeddings and search indexes for the assistant
 npm run dev             # http://localhost:5000
 ```
 
@@ -50,12 +63,14 @@ Start the client as well. The server needs it to verify logins.
 | `npm run dev` | Starts the API and restarts it on changes |
 | `npm run build` / `npm start` | Builds to `dist` and runs it |
 | `npm run seed` | Adds demo data. Safe to run again |
+| `npm run ai-setup` | Prepares the search for the AI assistant. Safe to run again |
 | `npm run make-admin -- email` | Gives the admin role to an existing account |
 
 ## Environment variables
 
 `PORT`, `NODE_ENV`, `SERVER_URL`, `CLIENT_URL`, `DB_URI`, `BETTER_AUTH_URL`, `STRIPE_SECRET_KEY`,
-`STRIPE_WEBHOOK_SECRET`, `IMGBB_API_KEY`, `GEMINI_API_KEY`, `GEMINI_AI_MODEL`, `SEED_PASSWORD`
+`STRIPE_WEBHOOK_SECRET`, `IMGBB_API_KEY`, `GEMINI_API_KEY`, `GEMINI_AI_MODEL`, `GEMINI_BACKUP_MODEL`,
+`GEMINI_EMBEDDING_MODEL`, `GROQ_API_KEY`, `GROQ_AI_MODEL`, `SEED_PASSWORD`
 
 Each one is explained in `.env.example`.
 
@@ -82,5 +97,6 @@ All routes start with `/api/v1`. Every answer looks like `{ success, message, da
 | `GET /payments/me` | Buyer, seller | Payment history |
 | `GET /reviews/me`, `POST /reviews` | Buyer, seller | Own reviews |
 | `GET, POST /seller/listings`, `GET, PATCH, DELETE /seller/listings/:id` | Approved seller | Own listings |
+| `POST /chat/messages` | Everyone | Ask the AI assistant. Limited per visitor |
 | `GET /stats/buyer`, `/stats/seller`, `/stats/admin` | By role | Dashboard numbers |
 | `/admin/users`, `/admin/seller-applications`, `/admin/listings`, `/admin/categories`, `/admin/orders`, `/admin/payments`, `/admin/reviews` | Admin | Management |
