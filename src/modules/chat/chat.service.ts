@@ -15,6 +15,7 @@ const recommendSchema = z.object({ reply: z.string(), picks: z.array(z.number())
 
 const understandSchema = (slugs: string[]) =>
   z.object({
+    language: z.enum(['English', 'Bangla', 'Banglish']),
     needsListings: z.boolean(),
     reply: z.string(),
     search: z.object({
@@ -79,7 +80,7 @@ const answer = async ({ message, history }: ChatMessageInput) => {
 
   const listings = [...exact, ...near];
   const result = await AiClient.generateJson({
-    instruction: recommendPrompt(exact, near),
+    instruction: recommendPrompt(exact, near, plan.language),
     turns,
     schema: recommendSchema,
     deadline,
