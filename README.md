@@ -5,18 +5,18 @@ Built for Programming Hero Assignment 10, category 0004 (Bechedaw.com), renamed 
 
 - Client repository: https://github.com/IFTI737/deshiswap-client
 - Server repository: https://github.com/IFTI737/deshiswap-server
-- Live website: _added after deployment_
-- Live API: _added after deployment_
+- Live website: https://deshiswap-client.vercel.app
+- Live API: https://deshiswap-server.vercel.app
 
 ## Test accounts
 
-`npm run seed` creates one account per role. The password is the `SEED_PASSWORD` you choose.
+`npm run seed` creates one account per role. They are demo accounts with demo data only.
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | admin@deshiswap.com | _added after deployment_ |
-| Seller | seller@deshiswap.com | _added after deployment_ |
-| Buyer | buyer@deshiswap.com | _added after deployment_ |
+| Admin | admin@deshiswap.com | `Deshi@123` |
+| Seller | seller@deshiswap.com | `Deshi@123` |
+| Buyer | buyer@deshiswap.com | `Deshi@123` |
 
 ## Features
 
