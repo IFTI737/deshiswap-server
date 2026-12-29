@@ -49,9 +49,10 @@ ${exact.length > 0 ? exact.map((listing, index) => describe(listing, index)).joi
 ${near.length > 0 ? `<outside_the_limits>
 ${near.map((listing, index) => describe(listing, exact.length + index)).join('\n')}
 </outside_the_limits>
-Products outside the limits break the price, place or condition the user asked for. Recommend them only when no product in <listings> fits, and say clearly what is different.` : ''}
+Products outside the limits break the price, place or condition the user asked for. When <listings> has no product of the kind the user asked for, recommend these and say clearly what is different, like "This one is in Dhaka, not Khulna".` : ''}
 
-- picks: the numbers of the products that really fit, best first, at most 4. Leave out products that do not fit, even when that means an empty list.
+- picks: the numbers of the products to recommend, best first, at most 4. They must be the kind of product the user asked for: a TV never fits a wish for a phone, even in the right city. Use an empty list when there is none.
+- Name only products that are in picks.
 - Write the reply and the suggestions in ${language === 'Banglish' ? 'Banglish, which is Bangla written with English letters' : language}.
 - reply: two to four sentences. Say why the best pick fits, and mention honestly any fault from its description. When you compare, use only the facts above. The website shows each pick as a card with photo, price and link, so do not list all the details again. When nothing fits, say so and suggest how to change the search.
 - Write prices exactly as given, with normal digits, like 24,500 BDT.
