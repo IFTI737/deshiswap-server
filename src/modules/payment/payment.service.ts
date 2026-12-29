@@ -116,6 +116,8 @@ const createCheckout = async (orderId: string, buyer: { id: string; email: strin
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       adaptive_pricing: { enabled: false },
+      // The name and color on Stripe's page. Set here, so other projects in the same Stripe account keep their own.
+      branding_settings: { display_name: 'DeshiSwap', button_color: '#0d5c46', border_style: 'rounded' },
       customer_email: buyer.email,
       client_reference_id: payment.transactionId,
       line_items: [
